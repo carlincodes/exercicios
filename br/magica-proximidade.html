@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mágica de Proximidade | Mágico Bruno</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #0a0a0c;
+            --color-card-bg: #14140f;
+            --color-text: #ffffff;
+            --color-text-sub: #c9c3b2;
+            --color-gold: #ffd000;
+            --color-gold-hover: #e6b800;
+            --color-gold-glow: rgba(255, 208, 0, 0.42);
+            --color-ink: #16140a;
+        }
+        * { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--color-bg); color: var(--color-text); }
+        a { color: inherit; }
+        header {
+            padding: 18px 8%;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 12, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 208, 0, 0.22);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i { color: var(--color-gold); text-shadow: 0 0 12px var(--color-gold); }
+        .back {
+            text-decoration: none;
+            color: var(--color-gold);
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+        .back:hover { text-decoration: underline; }
+        .page-hero {
+            padding: 72px 8% 36px;
+            max-width: 980px;
+        }
+        .kicker {
+            color: var(--color-gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        h1 {
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            line-height: 1.15;
+            margin: 12px 0 18px;
+        }
+        .lead {
+            color: var(--color-text-sub);
+            font-size: 1.08rem;
+            line-height: 1.75;
+            max-width: 740px;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+        }
+        .btn-default, .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 2px solid var(--color-gold);
+            transition: .3s ease;
+        }
+        .btn-default { background: var(--color-gold); color: var(--color-ink); box-shadow: 0 0 18px var(--color-gold-glow); }
+        .btn-default:hover { background: var(--color-gold-hover); }
+        .btn-outline { background: transparent; color: var(--color-gold); }
+        .btn-outline:hover { background: var(--color-gold); color: var(--color-ink); }
+        section { padding: 28px 8% 64px; }
+        .split {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 28px;
+            align-items: start;
+        }
+        .copy p { color: var(--color-text-sub); line-height: 1.8; margin-bottom: 14px; }
+        .copy strong { color: var(--color-gold); }
+        .highlights {
+            background: var(--color-card-bg);
+            border: 1px solid rgba(255, 208, 0, 0.2);
+            border-radius: 20px;
+            padding: 24px;
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .highlights li {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            color: #eee8d8;
+            line-height: 1.5;
+        }
+        .highlights i { color: var(--color-gold); margin-top: 3px; }
+        .block-title {
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+        }
+        .note {
+            color: var(--color-text-sub);
+            font-size: 0.9rem;
+            margin-bottom: 22px;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        figure {
+            margin: 0;
+            background: var(--color-card-bg);
+            border: 1px solid rgba(255, 208, 0, 0.16);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        figure img, video {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #000;
+        }
+        figcaption {
+            padding: 10px 12px 12px;
+            font-size: 0.8rem;
+            color: var(--color-text-sub);
+        }
+        .videos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        footer {
+            border-top: 1px solid rgba(255, 208, 0, 0.22);
+            padding: 22px 8%;
+            color: var(--color-text-sub);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 900px) {
+            .split, .gallery, .videos { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            header, .page-hero, section, footer { padding-left: 6%; padding-right: 6%; }
+            .split, .gallery, .videos { grid-template-columns: 1fr; }
+            .hero-actions .btn-default, .hero-actions .btn-outline { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo" href="index.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Mágico Bruno</a>
+        <a class="back" href="index.html#menu">Voltar aos shows</a>
+    </header>
+
+    <main>
+        <div class="page-hero">
+            <p class="kicker">Espetáculos</p>
+            <h1>Mágica de Proximidade</h1>
+            <p class="lead">
+                O impossível bem perto de você. O Mágico Bruno passa de mesa em mesa, com cartas, objetos e a participação de cada grupo de convidados.
+            </p>
+            <div class="hero-actions">
+                <a class="btn-default" href="https://wa.me/5583988620378?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20Mágica%20de%20Proximidade" target="_blank" rel="noopener">Pedir orçamento</a>
+                <a class="btn-outline" href="index.html#menu">Ver outros shows</a>
+            </div>
+        </div>
+
+        <section>
+            <div class="split">
+                <div class="copy">
+                    <h2 class="block-title">Como o show acontece</h2>
+                    <p>
+                        A mágica acontece a poucos centímetros dos olhos. O Bruno circula entre as mesas e os grupos, usa objetos do momento e chama as pessoas para participar. Ninguém fica só olhando.
+                    </p>
+                    <p>
+                        O formato cabe em jantares, coquetéis, festas e recepções. O tempo acompanha o evento: pode ser uma passagem entre as mesas ou a noite inteira de interação.
+                    </p>
+                </div>
+                <ul class="highlights">
+                    <li><i class="fa-solid fa-check"></i> Mágica de mesa em mesa, bem perto dos convidados</li>
+                    <li><i class="fa-solid fa-check"></i> Interação com grupos, sem precisar de palco</li>
+                    <li><i class="fa-solid fa-check"></i> Indicado para jantares, coquetéis e recepções</li>
+                    <li><i class="fa-solid fa-check"></i> Duração combinada com o ritmo da festa</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="block-title">Imagens</h2>
+            <p class="note">Fotos do Mágico Bruno e referências ilustrativas. As imagens da internet são provisórias, até você escolher as definitivas.</p>
+            <div class="gallery">
+                <figure>
+                    <img src="src/images/dish.png" alt="Mágico Bruno fazendo mágica de perto">
+                    <figcaption>Mágico Bruno de mesa em mesa</figcaption>
+                </figure>
+                <figure>
+                    <img src="src/images/chef.png" alt="Mágico Bruno">
+                    <figcaption>Mágico Bruno</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=70" alt="Referência de evento corporativo em auditório">
+                    <figcaption>Referência ilustrativa · convenção</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://images.pexels.com/photos/20797888/pexels-photo-20797888.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Referência de número de cartas em palco">
+                    <figcaption>Referência ilustrativa · cartas</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="block-title">Vídeos</h2>
+            <p class="note">Vídeos de exemplo, livres para uso, só para mostrar o tipo de clima. Troque pelos registros do Bruno quando quiser.</p>
+            <div class="videos">
+                <figure>
+                    <video controls playsinline preload="metadata" poster="src/images/dish.png">
+                        <source src="https://videos.pexels.com/video-files/6254913/6254913-sd_640_360_25fps.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>Vídeo ilustrativo · mágica de cartas</figcaption>
+                </figure>
+                <figure>
+                    <video controls playsinline preload="metadata" poster="src/images/hero.png">
+                        <source src="https://videos.pexels.com/video-files/6254918/6254918-sd_640_360_25fps.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>Vídeo ilustrativo · número de impacto</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>&copy; Mágico Bruno</span>
+        <a class="back" href="index.html">Página inicial</a>
+    </footer>
+</body>
+</html>
