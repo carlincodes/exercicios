@@ -25,11 +25,11 @@
             --color-text: #ffffff;        /* Letras Brancas */
             --color-text-sub: #b3b3b3;    /* Subtítulos/Descrição */
             
-            /* Destaques em Azul */
-            --color-blue-primary: #00a2ff;
-            --color-blue-hover: #0077ff;
-            --color-blue-glow: rgba(0, 162, 255, 0.4);
-            --color-blue-border: #0055ff;
+            /* Destaques em Amarelo */
+            --color-yellow-primary: #ffcc00;
+            --color-yellow-hover: #e6b800;
+            --color-yellow-glow: rgba(255, 204, 0, 0.4);
+            --color-yellow-border: #cca300;
         }
 
         * {
@@ -54,17 +54,17 @@
 
         /* Botões Padrão */
         .btn-default {
-            border: 2px solid var(--color-blue-primary);
+            border: 2px solid var(--color-yellow-primary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background-color: var(--color-blue-primary);
-            color: #ffffff;
+            background-color: var(--color-yellow-primary);
+            color: #0a0a0c;
             border-radius: 12px;
             padding: 10px 16px;
             font-weight: 600;
-            box-shadow: 0px 0px 15px var(--color-blue-glow);
+            box-shadow: 0px 0px 15px var(--color-yellow-glow);
             cursor: pointer;
             transition: all .3s ease;
             text-decoration: none;
@@ -72,21 +72,21 @@
         }
 
         .btn-default:hover {
-            background-color: var(--color-blue-hover);
-            border-color: var(--color-blue-hover);
-            box-shadow: 0px 0px 25px var(--color-blue-primary);
+            background-color: var(--color-yellow-hover);
+            border-color: var(--color-yellow-hover);
+            box-shadow: 0px 0px 25px var(--color-yellow-primary);
             transform: translateY(-2px);
         }
 
         /* Botão Secundário / Contornados */
         .btn-outline {
-            border: 2px solid var(--color-blue-primary);
+            border: 2px solid var(--color-yellow-primary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             background-color: transparent;
-            color: var(--color-blue-primary);
+            color: var(--color-yellow-primary);
             border-radius: 12px;
             padding: 10px 16px;
             font-weight: 600;
@@ -97,9 +97,9 @@
         }
 
         .btn-outline:hover {
-            background-color: var(--color-blue-primary);
-            color: #ffffff;
-            box-shadow: 0px 0px 15px var(--color-blue-glow);
+            background-color: var(--color-yellow-primary);
+            color: #0a0a0c;
+            box-shadow: 0px 0px 15px var(--color-yellow-glow);
             transform: translateY(-2px);
         }
 
@@ -117,24 +117,24 @@
             width: 45px;
             height: 45px;
             background-color: var(--color-card-bg);
-            border: 1px solid var(--color-blue-primary);
+            border: 1px solid var(--color-yellow-primary);
             font-size: 1.25rem;
             border-radius: 10px;
             text-decoration: none;
-            color: var(--color-blue-primary);
-            box-shadow: 0px 0px 10px var(--color-blue-glow);
+            color: var(--color-yellow-primary);
+            box-shadow: 0px 0px 10px var(--color-yellow-glow);
             transition: all .3s ease;
         }
 
         .social-media-buttons a:hover {
-            background-color: var(--color-blue-primary);
-            color: #ffffff;
-            box-shadow: 0px 0px 20px var(--color-blue-primary);
+            background-color: var(--color-yellow-primary);
+            color: #0a0a0c;
+            box-shadow: 0px 0px 20px var(--color-yellow-primary);
             transform: translateY(-3px);
         }
 
         .section-title {
-            color: var(--color-blue-primary);
+            color: var(--color-yellow-primary);
             font-size: 1.25rem;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -155,7 +155,7 @@
             top: 0;
             background-color: rgba(10, 10, 12, 0.95);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0, 162, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 204, 0, 0.2);
             z-index: 10;
         }
 
@@ -182,8 +182,8 @@
         }
 
         #nav_logo i {
-            color: var(--color-blue-primary);
-            text-shadow: 0 0 10px var(--color-blue-primary);
+            color: var(--color-yellow-primary);
+            text-shadow: 0 0 10px var(--color-yellow-primary);
         }
 
         #nav_list {
@@ -201,15 +201,15 @@
 
         .nav-item a:hover,
         .nav-item.active a {
-            color: var(--color-blue-primary);
-            border-bottom: 2px solid var(--color-blue-primary);
+            color: var(--color-yellow-primary);
+            border-bottom: 2px solid var(--color-yellow-primary);
             padding-bottom: 4px;
-            text-shadow: 0 0 8px var(--color-blue-glow);
+            text-shadow: 0 0 8px var(--color-yellow-glow);
         }
 
         #mobile_btn {
             display: none;
-            color: var(--color-blue-primary);
+            color: var(--color-yellow-primary);
             background: transparent;
             border: none;
             font-size: 1.8rem;
@@ -240,7 +240,7 @@
             z-index: 2;
             text-align: left;
             align-items: flex-start;
-            transform: translateY(-8%); /* Desloca o conjunto de texto um pouco mais para cima de forma proporcional */
+            transform: translateY(-8%);
         }
 
         #cta .title {
@@ -250,8 +250,8 @@
         }
 
         #cta .title span {
-            color: var(--color-blue-primary);
-            text-shadow: 0 0 15px var(--color-blue-glow);
+            color: var(--color-yellow-primary);
+            text-shadow: 0 0 15px var(--color-yellow-glow);
         }
 
         #cta .description {
@@ -280,12 +280,12 @@
         #banner img {
             max-width: 100%;
             height: auto;
-            filter: drop-shadow(0px 0px 20px rgba(0, 162, 255, 0.3));
+            filter: drop-shadow(0px 0px 20px rgba(255, 204, 0, 0.3));
             border-radius: 20px;
         }
 
         .shape {
-            background: radial-gradient(circle, var(--color-blue-glow) 0%, rgba(0,0,0,0) 70%);
+            background: radial-gradient(circle, var(--color-yellow-glow) 0%, rgba(0,0,0,0) 70%);
             width: 600px;
             height: 600px;
             position: absolute;
@@ -310,8 +310,8 @@
             width: 420px;
             max-width: 100%;
             border-radius: 20px;
-            border: 2px solid var(--color-blue-primary);
-            box-shadow: 0 0 25px var(--color-blue-glow);
+            border: 2px solid var(--color-yellow-primary);
+            box-shadow: 0 0 25px var(--color-yellow-glow);
             object-fit: cover;
         }
 
@@ -330,14 +330,14 @@
             letter-spacing: 0.3px;
             position: relative;
             padding-left: 20px;
-            border-left: 3px solid var(--color-blue-primary);
+            border-left: 3px solid var(--color-yellow-primary);
             margin-top: 10px;
         }
 
         .sobre-texto strong {
-            color: var(--color-blue-primary);
+            color: var(--color-yellow-primary);
             font-weight: 700;
-            text-shadow: 0 0 12px var(--color-blue-glow);
+            text-shadow: 0 0 12px var(--color-yellow-glow);
         }
 
         /* ==================== SHOWS (CARDS) ==================== */
@@ -365,7 +365,7 @@
             gap: 16px;
             padding: 24px;
             background-color: var(--color-card-bg);
-            border: 1px solid rgba(0, 162, 255, 0.2);
+            border: 1px solid rgba(255, 204, 0, 0.2);
             box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
             position: relative;
             overflow: hidden;
@@ -373,8 +373,8 @@
         }
 
         .dish:hover {
-            border-color: var(--color-blue-primary);
-            box-shadow: 0px 0px 25px var(--color-blue-glow);
+            border-color: var(--color-yellow-primary);
+            box-shadow: 0px 0px 25px var(--color-yellow-glow);
             transform: translateY(-5px);
         }
 
@@ -434,7 +434,7 @@
         /* Card Principal Centralizado */
         .trajetoria-main-card {
             background-color: var(--color-card-bg);
-            border: 2px solid rgba(0, 162, 255, 0.25);
+            border: 2px solid rgba(255, 204, 0, 0.25);
             border-radius: 24px;
             padding: 35px;
             max-width: 1100px;
@@ -450,8 +450,8 @@
         /* Efeito de brilho nos contornos ao passar o mouse ou ao toque (Touch Mobile) */
         .trajetoria-main-card:hover,
         .trajetoria-main-card:active {
-            border-color: var(--color-blue-primary);
-            box-shadow: 0px 0px 35px rgba(0, 162, 255, 0.6);
+            border-color: var(--color-yellow-primary);
+            box-shadow: 0px 0px 35px rgba(255, 204, 0, 0.6);
             transform: translateY(-4px);
         }
 
@@ -461,7 +461,7 @@
             max-width: 100%;
             height: auto;
             border-radius: 16px;
-            border: 1px solid rgba(0, 162, 255, 0.3);
+            border: 1px solid rgba(255, 204, 0, 0.3);
             object-fit: cover;
             flex-shrink: 0;
             transition: transform 0.4s ease;
@@ -469,7 +469,7 @@
 
         .trajetoria-main-card:hover .trajetoria-card-img {
             transform: scale(1.02);
-            border-color: var(--color-blue-primary);
+            border-color: var(--color-yellow-primary);
         }
 
         /* Conteúdo do Texto dentro do card */
@@ -487,14 +487,14 @@
         }
 
         .trajetoria-card-text p strong {
-            color: var(--color-blue-primary);
+            color: var(--color-yellow-primary);
             font-weight: 600;
         }
 
         /* ==================== FOOTER ==================== */
         footer {
             background-color: #050507;
-            border-top: 1px solid rgba(0, 162, 255, 0.2);
+            border-top: 1px solid rgba(255, 204, 0, 0.2);
             padding-top: 20px;
         }
 
@@ -527,7 +527,7 @@
                 align-items: center;
                 background-color: var(--color-card-bg);
                 padding: 20px;
-                border-bottom: 1px solid var(--color-blue-primary);
+                border-bottom: 1px solid var(--color-yellow-primary);
             }
 
             #mobile_nav_list {
@@ -550,7 +550,7 @@
                 width: 100%;
                 text-align: center;
                 align-items: center;
-                transform: translateY(0); /* Reseta a translação para não desalinhar no mobile */
+                transform: translateY(0);
             }
 
             #sobre_content {
@@ -675,8 +675,8 @@
             <div class="shape"></div>
             <div id="cta">
                 <h1 class="title">
-                    A magia que vai impressionar 
-                    <span>seu público</span>
+                    A mágica é a arte de <span>transformar</span> coisas impossíveis em coisas possiveis
+                    
                 </h1>
 
                 <p class="description">
@@ -782,7 +782,7 @@
                 <!-- Card 4: Teatro -->
                 <div class="dish">
                     <img src="src/images/dish4.png" class="dish-image" alt="Teatro">
-                    <h3 class="dish-title">Teatro</h3>
+                    <h3 class="dish-title">Grandes platéias</h3>
                     <span class="dish-description">
                         Um grande show de ilusionismo no palco, com iluminação especial, som envolvente e truques impressionantes.
                     </span>
@@ -898,7 +898,7 @@
                 if (scrollPosition <= 0) {
                     header.css('box-shadow', 'none');
                 } else {
-                    header.css('box-shadow', '0px 5px 15px rgba(0, 162, 255, 0.15)');
+                    header.css('box-shadow', '0px 5px 15px rgba(255, 204, 0, 0.15)');
                 }
 
                 targetSections.each(function(i) {
@@ -928,25 +928,6 @@
             ScrollReveal().reveal('#sobre_img', {
                 origin: 'left',
                 duration: 1000,
-                distance: '20%'
-            });
-
-            ScrollReveal().reveal('#sobre_content', {
-                origin: 'right',
-                duration: 1000,
-                distance: '20%'
-            });
-
-            ScrollReveal().reveal('.dish', {
-                origin: 'bottom',
-                duration: 1500,
-                distance: '20%',
-                interval: 100
-            });
-
-            ScrollReveal().reveal('.trajetoria-main-card', {
-                origin: 'bottom',
-                duration: 1200,
                 distance: '20%'
             });
         });
