@@ -322,7 +322,7 @@
         }
 
         #sobre_img.conjure.is-shown {
-            animation-name: unveil;
+            animation-name: unveil-right;
             animation-duration: 1.15s;
         }
 
@@ -372,10 +372,10 @@
             }
         }
 
-        @keyframes unveil {
+        @keyframes unveil-right {
             0% {
                 opacity: 0;
-                transform: translateX(-48px) scale(1.03);
+                transform: translateX(48px);
             }
             100% {
                 opacity: 1;
@@ -423,6 +423,10 @@
                 animation: none;
                 transform: none;
                 filter: none;
+            }
+
+            .sobre-word {
+                opacity: 1;
             }
 
             #cta .title span {
@@ -519,7 +523,7 @@
 
         #sobre {
             display: grid;
-            grid-template-columns: minmax(280px, 46%) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1fr) minmax(320px, 48%);
             align-items: center;
             gap: 56px;
         }
@@ -530,17 +534,14 @@
 
         #sobre_img {
             width: 100%;
-            height: min(74vh, 680px);
-            object-fit: cover;
-            object-position: center top;
+            height: auto;
+            max-height: min(82vh, 820px);
+            object-fit: contain;
+            object-position: center;
             border: none;
             border-radius: 0;
             box-shadow: none;
             display: block;
-            -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 38%), linear-gradient(to right, #000 70%, transparent 100%);
-            mask-image: linear-gradient(to top, transparent 0%, #000 38%), linear-gradient(to right, #000 70%, transparent 100%);
-            -webkit-mask-composite: source-in;
-            mask-composite: intersect;
         }
 
         #sobre_content {
@@ -555,12 +556,25 @@
             margin-right: auto;
         }
 
+        #sobre_content .section-subtitle {
+            font-size: 3rem;
+        }
+
         .sobre-texto {
-            font-size: 1.12rem;
+            font-size: 1.38rem;
             line-height: 1.85;
             color: #eee8d8;
             font-weight: 300;
             margin-top: 4px;
+        }
+
+        .sobre-word {
+            opacity: 0;
+            transition: opacity 0.55s ease;
+        }
+
+        .sobre-word.is-on {
+            opacity: 1;
         }
 
         .sobre-texto strong {
@@ -577,7 +591,7 @@
 
         #dishes {
             width: 100%;
-            max-width: 1128px;
+            max-width: 1248px;
             margin: 32px auto 0;
             display: flex;
             flex-wrap: wrap;
@@ -586,8 +600,8 @@
         }
 
         .dish {
-            flex: 0 1 360px;
-            width: 360px;
+            flex: 0 1 400px;
+            width: 400px;
             max-width: 100%;
             display: flex;
             flex-direction: column;
@@ -798,22 +812,22 @@
             width: min(1180px, 100%);
             margin: 0 auto;
             display: grid;
-            grid-template-columns: minmax(280px, 40%) minmax(0, 1fr);
+            grid-template-columns: minmax(300px, 46%) minmax(0, 1fr);
             gap: 48px;
             align-items: center;
         }
 
         .trajetoria-photo {
             width: 100%;
-            max-height: 74vh;
+            max-height: 86vh;
             object-fit: contain;
             object-position: center;
             display: block;
             border: none;
-            border-radius: 12px;
-            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
-            -webkit-mask-image: none;
-            mask-image: none;
+            border-radius: 0;
+            box-shadow: none;
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
             filter: none;
         }
 
@@ -934,8 +948,13 @@
                 justify-content: center;
             }
 
+            #sobre_content .section-subtitle {
+                font-size: 2.15rem;
+            }
+
             .sobre-texto {
                 text-align: center;
+                font-size: 1.12rem;
             }
 
             #cta .title {
@@ -954,7 +973,8 @@
             #sobre_img {
                 width: 100%;
                 max-width: 460px;
-                height: 380px;
+                height: auto;
+                max-height: 62vh;
             }
 
             .trajetoria-layout {
@@ -964,8 +984,8 @@
             }
 
             .trajetoria-photo {
-                max-width: 420px;
-                max-height: 46vh;
+                max-width: 460px;
+                max-height: 54vh;
             }
 
             .trajetoria-copy {
@@ -1014,8 +1034,8 @@
             }
 
             .dish {
-                flex-basis: min(100%, 360px);
-                width: min(100%, 360px);
+                flex-basis: min(100%, 400px);
+                width: min(100%, 400px);
             }
 
             #footer_items {
@@ -1045,7 +1065,7 @@
                     <a href="#menu">Shows</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#depoimentos">Clientes e parceiros</a>
+                    <a href="#depoimentos">Clientes</a>
                 </li>
                 <li class="nav-item">
                     <a href="#trajetoria">Trajetória</a>
@@ -1122,16 +1142,16 @@
         </section>
 
         <section id="sobre">
-            <div class="sobre-visual">
-                <img src="src/images/chef.png" id="sobre_img" class="conjure" alt="Mágico Bruno">
-            </div>
-
-            <div id="sobre_content" class="conjure">
+            <div id="sobre_content">
                 <h2 class="section-subtitle">Conheça o Mágico Bruno</h2>
 
                 <p class="sobre-texto">
                     O Mágico Bruno é um profissional apaixonado pela arte da mágica, destacando-se por seu estilo humorístico, lúdico e divertido. Seu espetáculo <strong>Magicamente Divertido</strong> vai além da ilusão, trazendo o público para fazer parte da magia também. Com muita interação, alegria e elegância, proporciona às crianças e ao público momentos mágicos e inesquecíveis.
                 </p>
+            </div>
+
+            <div class="sobre-visual">
+                <img src="src/images/sobre.png" id="sobre_img" class="conjure" alt="Mágico Bruno">
             </div>
         </section>
 
@@ -1403,6 +1423,60 @@
                     });
                 }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
                 nodes.forEach(function (node) { observer.observe(node); });
+            })();
+
+            (function () {
+                var section = document.querySelector('#sobre');
+                var content = document.querySelector('#sobre_content');
+                if (!section || !content) return;
+
+                function wrapWords(node) {
+                    Array.from(node.childNodes).forEach(function (child) {
+                        if (child.nodeType === 3) {
+                            var parts = child.textContent.split(/(\s+)/);
+                            var fragment = document.createDocumentFragment();
+                            parts.forEach(function (part) {
+                                if (!part) return;
+                                if (!part.trim()) {
+                                    fragment.appendChild(document.createTextNode(part));
+                                    return;
+                                }
+                                var word = document.createElement('span');
+                                word.className = 'sobre-word';
+                                word.textContent = part;
+                                fragment.appendChild(word);
+                            });
+                            child.parentNode.replaceChild(fragment, child);
+                        } else if (child.nodeType === 1 && !child.classList.contains('sobre-word')) {
+                            wrapWords(child);
+                        }
+                    });
+                }
+
+                wrapWords(content);
+                var words = content.querySelectorAll('.sobre-word');
+                var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                function reveal() {
+                    if (reduce) {
+                        words.forEach(function (word) { word.classList.add('is-on'); });
+                        return;
+                    }
+                    var rect = section.getBoundingClientRect();
+                    var view = window.innerHeight || document.documentElement.clientHeight;
+                    var start = view * 0.9;
+                    var end = view * 0.05;
+                    var progress = (start - rect.top) / (start - end);
+                    progress = Math.max(0, Math.min(1, progress));
+                    var visible = Math.ceil(progress * words.length);
+                    words.forEach(function (word, index) {
+                        word.classList.toggle('is-on', index < visible);
+                    });
+                }
+
+                reveal();
+                window.addEventListener('scroll', reveal, { passive: true });
+                window.addEventListener('resize', reveal);
             })();
 
             (function () {
