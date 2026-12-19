@@ -186,24 +186,22 @@
         }
 
         #nav_logo {
+            font-family: 'Poppins', sans-serif;
             font-size: 1.35rem;
-            font-weight: 800;
+            font-weight: 700;
             color: #ffffff;
             display: flex;
             align-items: center;
-            gap: 10px;
             text-decoration: none;
-            letter-spacing: 0.2px;
+            letter-spacing: 0.01em;
             flex-shrink: 0;
+            text-shadow: 0 0 18px var(--color-gold-glow);
+            transition: text-shadow 0.35s ease, transform 0.35s ease;
         }
 
         #nav_logo:hover {
             transform: scale(1.03);
-        }
-
-        #nav_logo i {
-            color: var(--color-gold);
-            text-shadow: 0 0 12px var(--color-gold);
+            text-shadow: var(--glow-strong);
         }
 
         #nav_list {
@@ -429,7 +427,8 @@
                 opacity: 1;
             }
 
-            #cta .title span {
+            #cta .title span,
+            #sobre_content .section-subtitle {
                 animation: none;
             }
         }
@@ -523,25 +522,29 @@
 
         #sobre {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(320px, 48%);
+            grid-template-columns: minmax(0, 1fr) minmax(380px, 58%);
             align-items: center;
             gap: 56px;
         }
 
         .sobre-visual {
             position: relative;
+            margin-top: -72px;
+            margin-left: 28px;
         }
 
         #sobre_img {
             width: 100%;
             height: auto;
-            max-height: min(82vh, 820px);
+            max-height: min(96vh, 1080px);
             object-fit: contain;
             object-position: center;
             border: none;
             border-radius: 0;
             box-shadow: none;
             display: block;
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
         }
 
         #sobre_content {
@@ -558,6 +561,14 @@
 
         #sobre_content .section-subtitle {
             font-size: 3rem;
+            color: var(--color-text);
+            text-shadow: none;
+            transition: text-shadow 0.35s ease;
+        }
+
+        #sobre_content .section-subtitle:hover {
+            color: var(--color-text);
+            text-shadow: var(--glow-strong);
         }
 
         .sobre-texto {
@@ -837,9 +848,16 @@
             gap: 14px;
         }
 
+        .trajetoria-copy .section-title {
+            transition: text-shadow 0.35s ease;
+        }
+
         .trajetoria-copy .section-title::after {
-            margin-left: 0;
-            margin-right: auto;
+            display: none;
+        }
+
+        .trajetoria-copy .section-title:hover {
+            text-shadow: var(--glow-strong);
         }
 
         .trajetoria-copy .section-subtitle {
@@ -970,11 +988,16 @@
                 max-height: 46vh;
             }
 
+            .sobre-visual {
+                margin-top: -28px;
+                margin-left: 0;
+            }
+
             #sobre_img {
                 width: 100%;
-                max-width: 460px;
+                max-width: 560px;
                 height: auto;
-                max-height: 62vh;
+                max-height: 78vh;
             }
 
             .trajetoria-layout {
@@ -1053,9 +1076,7 @@
 <body>
     <header>
         <nav id="navbar">
-            <a href="#home" id="nav_logo">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> Mágico Bruno
-            </a>
+            <a href="#home" id="nav_logo">Mágico Bruno</a>
 
             <ul id="nav_list">
                 <li class="nav-item">
@@ -1126,7 +1147,7 @@
                         <a href="https://wa.me/5583988620378" target="_blank" rel="noopener" aria-label="WhatsApp">
                             <i class="fa-brands fa-whatsapp"></i>
                         </a>
-                        <a href="https://www.instagram.com/magicamentedivertido?psln=MTZsMWhlZzc5NTVuMQ==" target="_blank" rel="noopener" aria-label="Instagram">
+                        <a href="https://www.instagram.com/magicobrunoproducoes?cnvx=MTZsMWhlZzc5NTVuMQ==" target="_blank" rel="noopener" aria-label="Instagram">
                             <i class="fa-brands fa-instagram"></i>
                         </a>
                         <a href="https://www.facebook.com/p/M%C3%A1gico-Bruno-100023689131822/" target="_blank" rel="noopener" aria-label="Facebook">
@@ -1137,16 +1158,16 @@
             </div>
 
             <div id="banner" class="conjure">
-                <img src="src/images/hero.png" alt="Mágico Bruno em apresentação">
+                <img src="src/images/home.png" alt="Mágico Bruno em apresentação">
             </div>
         </section>
 
         <section id="sobre">
             <div id="sobre_content">
-                <h2 class="section-subtitle">Conheça o Mágico Bruno</h2>
+                <h2 class="section-subtitle">O impossivel bem diante dos seus olhos</h2>
 
                 <p class="sobre-texto">
-                    O Mágico Bruno é um profissional apaixonado pela arte da mágica, destacando-se por seu estilo humorístico, lúdico e divertido. Seu espetáculo <strong>Magicamente Divertido</strong> vai além da ilusão, trazendo o público para fazer parte da magia também. Com muita interação, alegria e elegância, proporciona às crianças e ao público momentos mágicos e inesquecíveis.
+                    O Mágico Bruno é um profissional apaixonado pela arte do ilusionismo, destacando-se por seu estilo humorístico, lúdico e divertido. Atuando principalmente na <strong>Paraíba, Pernambuco e Ceará</strong>, seu espetáculo vai além da ilusão, trazendo o público para fazer parte da magia também. Com muita alegria e elegância, proporciona ao público momentos mágicos e inesquecíveis.
                 </p>
             </div>
 
@@ -1352,7 +1373,7 @@
                 <a href="https://wa.me/5583988620378" target="_blank" rel="noopener" aria-label="WhatsApp">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
-                <a href="https://www.instagram.com/magicamentedivertido?psln=MTZsMWhlZzc5NTVuMQ==" target="_blank" rel="noopener" aria-label="Instagram">
+                <a href="https://www.instagram.com/magicobrunoproducoes?cnvx=MTZsMWhlZzc5NTVuMQ==" target="_blank" rel="noopener" aria-label="Instagram">
                     <i class="fa-brands fa-instagram"></i>
                 </a>
                 <a href="https://www.facebook.com/p/M%C3%A1gico-Bruno-100023689131822/" target="_blank" rel="noopener" aria-label="Facebook">

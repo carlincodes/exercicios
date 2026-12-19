@@ -35,18 +35,27 @@
             gap: 16px;
         }
         .logo {
+            font-family: 'Poppins', sans-serif;
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
+            letter-spacing: 0.02em;
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 10px;
             color: #fff;
+            text-shadow: 0 0 18px var(--color-gold-glow);
+            transition: text-shadow 0.35s ease;
         }
-        .logo i { color: var(--color-gold); text-shadow: 0 0 12px var(--color-gold); }
+        .logo:hover { text-shadow: 0 0 12px #ffd000, 0 0 28px rgba(255, 208, 0, 0.95), 0 0 48px rgba(255, 208, 0, 0.55); }
         .back { text-decoration: none; color: var(--color-gold); font-weight: 600; font-size: 0.92rem; }
         .back:hover { text-decoration: underline; }
-        .page-hero { padding: 72px 8% 36px; max-width: 980px; }
+        .page-hero {
+            padding: 72px 8% 12px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.78fr);
+            gap: 36px;
+            align-items: start;
+        }
         .kicker {
             color: var(--color-gold);
             letter-spacing: 3px;
@@ -117,7 +126,7 @@
             flex-wrap: wrap;
         }
         @media (max-width: 900px) {
-            .split, .gallery, .videos { grid-template-columns: 1fr 1fr; }
+            .page-hero, .split { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
             header, .page-hero, section, footer { padding-left: 6%; padding-right: 6%; }
@@ -128,13 +137,14 @@
 </head>
 <body>
     <header>
-        <a class="logo" href="index.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Mágico Bruno</a>
+        <a class="logo" href="index.html">Mágico Bruno</a>
         <a class="back" href="index.html#menu">Voltar aos shows</a>
     </header>
 
     <main>
         <div class="page-hero">
-            <p class="kicker">Espetáculos</p>
+            <div class="hero-copy">
+<p class="kicker">Espetáculos</p>
             <h1>Produções animadas</h1>
             <p class="lead">
                 Além do ilusionismo, o Mágico Bruno leva para a festa uma equipe de animação: personagens vivos, recreação e recepção temática. O clima começa na chegada das crianças e segue até o show de mágica.
@@ -143,11 +153,17 @@
                 <a class="btn-default" href="https://wa.me/5583988620378?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20Produções%20Animadas" target="_blank" rel="noopener">Pedir orçamento</a>
                 <a class="btn-outline" href="index.html#menu">Ver outros shows</a>
             </div>
+            </div>
+            <ul class="highlights">
+                    <li><i class="fa-solid fa-check"></i> Personagens vivos para recepção e fotos</li>
+                    <li><i class="fa-solid fa-check"></i> Animadores de festa e recreação dirigida</li>
+                    <li><i class="fa-solid fa-check"></i> Brincadeiras ajustadas à idade das crianças</li>
+                    <li><i class="fa-solid fa-check"></i> Pode ser contratado junto com a Mágica Infantil</li>
+                </ul>
         </div>
 
         <section>
-            <div class="split">
-                <div class="copy">
+            <div class="copy">
                     <h2 class="block-title">A festa inteira em movimento</h2>
                     <p>
                         Personagens vivos recebem os convidados, posam para foto e circulam pelo salão. Os animadores conduzem brincadeiras por faixa etária, enquanto a recreação segura a energia entre um momento e outro da programação.
@@ -156,55 +172,6 @@
                         A produção pode caminhar junto com a <strong>Mágica Infantil</strong> no mesmo evento: a animação abre a tarde e o espetáculo do Bruno fecha com a participação das crianças. O tema, o figurino e a duração são combinados com a família.
                     </p>
                 </div>
-                <ul class="highlights">
-                    <li><i class="fa-solid fa-check"></i> Personagens vivos para recepção e fotos</li>
-                    <li><i class="fa-solid fa-check"></i> Animadores de festa e recreação dirigida</li>
-                    <li><i class="fa-solid fa-check"></i> Brincadeiras ajustadas à idade das crianças</li>
-                    <li><i class="fa-solid fa-check"></i> Pode ser contratado junto com a Mágica Infantil</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <h2 class="block-title">Imagens</h2>
-            <p class="note">A foto do card ainda é provisória. Aqui entram registros do Bruno com crianças e referências de festa, até você escolher as imagens dos personagens.</p>
-            <div class="gallery">
-                <figure>
-                    <img src="src/images/dish3.png" alt="Mágico Bruno em espetáculo com crianças">
-                    <figcaption>Mágico Bruno com o público infantil</figcaption>
-                </figure>
-                <figure>
-                    <img src="src/images/dish5.png" alt="Mágico Bruno com plateia participando">
-                    <figcaption>Mágico Bruno · participação do público</figcaption>
-                </figure>
-                <figure>
-                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=70" alt="Referência de decoração de festa com balões">
-                    <figcaption>Referência ilustrativa · festa</figcaption>
-                </figure>
-                <figure>
-                    <img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=900&q=70" alt="Referência de celebração infantil">
-                    <figcaption>Referência ilustrativa · comemoração</figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <section>
-            <h2 class="block-title">Vídeos</h2>
-            <p class="note">Vídeos aleatórios de exemplo. Substitua pelos registros da produção animada quando estiverem prontos.</p>
-            <div class="videos">
-                <figure>
-                    <video controls playsinline preload="metadata" poster="src/images/dish3.png">
-                        <source src="https://videos.pexels.com/video-files/6259138/6259138-sd_360_640_25fps.mp4" type="video/mp4">
-                    </video>
-                    <figcaption>Vídeo ilustrativo · mágica de perto</figcaption>
-                </figure>
-                <figure>
-                    <video controls playsinline preload="metadata" poster="src/images/dish2.png">
-                        <source src="https://videos.pexels.com/video-files/6254913/6254913-sd_640_360_25fps.mp4" type="video/mp4">
-                    </video>
-                    <figcaption>Vídeo ilustrativo · cartas</figcaption>
-                </figure>
-            </div>
         </section>
     </main>
 

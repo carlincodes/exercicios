@@ -35,18 +35,27 @@
             gap: 16px;
         }
         .logo {
+            font-family: 'Poppins', sans-serif;
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
+            letter-spacing: 0.02em;
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 10px;
             color: #fff;
+            text-shadow: 0 0 18px var(--color-gold-glow);
+            transition: text-shadow 0.35s ease;
         }
-        .logo i { color: var(--color-gold); text-shadow: 0 0 12px var(--color-gold); }
+        .logo:hover { text-shadow: 0 0 12px #ffd000, 0 0 28px rgba(255, 208, 0, 0.95), 0 0 48px rgba(255, 208, 0, 0.55); }
         .back { text-decoration: none; color: var(--color-gold); font-weight: 600; font-size: 0.92rem; }
         .back:hover { text-decoration: underline; }
-        .page-hero { padding: 72px 8% 36px; max-width: 980px; }
+        .page-hero {
+            padding: 72px 8% 12px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.78fr);
+            gap: 36px;
+            align-items: start;
+        }
         .kicker {
             color: var(--color-gold);
             letter-spacing: 3px;
@@ -117,7 +126,7 @@
             flex-wrap: wrap;
         }
         @media (max-width: 900px) {
-            .split, .gallery, .videos { grid-template-columns: 1fr 1fr; }
+            .page-hero, .split { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
             header, .page-hero, section, footer { padding-left: 6%; padding-right: 6%; }
@@ -128,13 +137,14 @@
 </head>
 <body>
     <header>
-        <a class="logo" href="index.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Mágico Bruno</a>
+        <a class="logo" href="index.html">Mágico Bruno</a>
         <a class="back" href="index.html#menu">Voltar aos shows</a>
     </header>
 
     <main>
         <div class="page-hero">
-            <p class="kicker">Espetáculos</p>
+            <div class="hero-copy">
+<p class="kicker">Espetáculos</p>
             <h1>Grandes plateias</h1>
             <p class="lead">
                 O ilusionismo de palco do espetáculo Magicamente Divertido, pensado para teatros, auditórios, ginásios e festivais. Luz, som e números de grande alcance fazem a mágica chegar até a última fileira.
@@ -143,11 +153,17 @@
                 <a class="btn-default" href="https://wa.me/5583988620378?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20Grandes%20Plateias" target="_blank" rel="noopener">Pedir orçamento</a>
                 <a class="btn-outline" href="index.html#menu">Ver outros shows</a>
             </div>
+            </div>
+            <ul class="highlights">
+                    <li><i class="fa-solid fa-check"></i> Ilusionismo de palco com visibilidade para grandes públicos</li>
+                    <li><i class="fa-solid fa-check"></i> Participação de voluntários da plateia</li>
+                    <li><i class="fa-solid fa-check"></i> Luz, som e ritmo de espetáculo</li>
+                    <li><i class="fa-solid fa-check"></i> Indicado para teatros, auditórios, formaturas e festivais</li>
+                </ul>
         </div>
 
         <section>
-            <div class="split">
-                <div class="copy">
+            <div class="copy">
                     <h2 class="block-title">Um show que cabe na plateia inteira</h2>
                     <p>
                         Quando o público é grande, o espetáculo muda de escala. Os números são escolhidos para serem lidos de longe: cortina, figurino, voluntários chamados ao palco e um ritmo que alterna silêncio, surpresa e gargalhada.
@@ -156,55 +172,6 @@
                         É o formato do <strong>Magicamente Divertido</strong> em teatros e casas de espetáculo, também em formaturas e eventos com centenas de pessoas. A condução de microfone mantém a casa inteira dentro da história.
                     </p>
                 </div>
-                <ul class="highlights">
-                    <li><i class="fa-solid fa-check"></i> Ilusionismo de palco com visibilidade para grandes públicos</li>
-                    <li><i class="fa-solid fa-check"></i> Participação de voluntários da plateia</li>
-                    <li><i class="fa-solid fa-check"></i> Luz, som e ritmo de espetáculo</li>
-                    <li><i class="fa-solid fa-check"></i> Indicado para teatros, auditórios, formaturas e festivais</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <h2 class="block-title">Imagens</h2>
-            <p class="note">Fotos do Mágico Bruno no palco e referências ilustrativas de plateia. Troque as imagens da internet quando definir o material final.</p>
-            <div class="gallery">
-                <figure>
-                    <img src="src/images/dish4.png" alt="Mágico Bruno no palco com cortina vermelha">
-                    <figcaption>Mágico Bruno em palco</figcaption>
-                </figure>
-                <figure>
-                    <img src="src/images/exemplo.png" alt="Mágico Bruno em número com lenço">
-                    <figcaption>Mágico Bruno em número de palco</figcaption>
-                </figure>
-                <figure>
-                    <img src="src/images/hero.png" alt="Mágico Bruno com pomba em espetáculo">
-                    <figcaption>Mágico Bruno · espetáculo</figcaption>
-                </figure>
-                <figure>
-                    <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=900&q=70" alt="Referência de público em um grande evento">
-                    <figcaption>Referência ilustrativa · plateia</figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <section>
-            <h2 class="block-title">Vídeos</h2>
-            <p class="note">Vídeos de exemplo da internet, para ocupar o lugar até os registros do espetáculo serem escolhidos.</p>
-            <div class="videos">
-                <figure>
-                    <video controls playsinline preload="metadata" poster="src/images/dish4.png">
-                        <source src="https://videos.pexels.com/video-files/6254918/6254918-sd_640_360_25fps.mp4" type="video/mp4">
-                    </video>
-                    <figcaption>Vídeo ilustrativo · número de palco</figcaption>
-                </figure>
-                <figure>
-                    <video controls playsinline preload="metadata" poster="src/images/exemplo.png">
-                        <source src="https://videos.pexels.com/video-files/6259138/6259138-sd_360_640_25fps.mp4" type="video/mp4">
-                    </video>
-                    <figcaption>Vídeo ilustrativo · mágica de cartas</figcaption>
-                </figure>
-            </div>
         </section>
     </main>
 

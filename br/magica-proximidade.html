@@ -36,14 +36,18 @@
             gap: 16px;
         }
         .logo {
+            font-family: 'Poppins', sans-serif;
             font-size: 1.25rem;
-            font-weight: 800;
+            font-weight: 700;
+            letter-spacing: 0.02em;
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 10px;
+            color: #fff;
+            text-shadow: 0 0 18px var(--color-gold-glow);
+            transition: text-shadow 0.35s ease;
         }
-        .logo i { color: var(--color-gold); text-shadow: 0 0 12px var(--color-gold); }
+        .logo:hover { text-shadow: 0 0 12px #ffd000, 0 0 28px rgba(255, 208, 0, 0.95), 0 0 48px rgba(255, 208, 0, 0.55); }
         .back {
             text-decoration: none;
             color: var(--color-gold);
@@ -52,8 +56,11 @@
         }
         .back:hover { text-decoration: underline; }
         .page-hero {
-            padding: 72px 8% 36px;
-            max-width: 980px;
+            padding: 72px 8% 12px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.78fr);
+            gap: 36px;
+            align-items: start;
         }
         .kicker {
             color: var(--color-gold);
@@ -169,7 +176,7 @@
             flex-wrap: wrap;
         }
         @media (max-width: 900px) {
-            .split, .gallery, .videos { grid-template-columns: 1fr 1fr; }
+            .page-hero, .split { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
             header, .page-hero, section, footer { padding-left: 6%; padding-right: 6%; }
@@ -180,13 +187,14 @@
 </head>
 <body>
     <header>
-        <a class="logo" href="index.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Mágico Bruno</a>
+        <a class="logo" href="index.html">Mágico Bruno</a>
         <a class="back" href="index.html#menu">Voltar aos shows</a>
     </header>
 
     <main>
         <div class="page-hero">
-            <p class="kicker">Espetáculos</p>
+            <div class="hero-copy">
+<p class="kicker">Espetáculos</p>
             <h1>Mágica de Proximidade</h1>
             <p class="lead">
                 O impossível bem perto de você. O Mágico Bruno passa de mesa em mesa, com cartas, objetos e a participação de cada grupo de convidados.
@@ -195,11 +203,17 @@
                 <a class="btn-default" href="https://wa.me/5583988620378?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20Mágica%20de%20Proximidade" target="_blank" rel="noopener">Pedir orçamento</a>
                 <a class="btn-outline" href="index.html#menu">Ver outros shows</a>
             </div>
+            </div>
+            <ul class="highlights">
+                    <li><i class="fa-solid fa-check"></i> Mágica de mesa em mesa, bem perto dos convidados</li>
+                    <li><i class="fa-solid fa-check"></i> Interação com grupos, sem precisar de palco</li>
+                    <li><i class="fa-solid fa-check"></i> Indicado para jantares, coquetéis e recepções</li>
+                    <li><i class="fa-solid fa-check"></i> Duração combinada com o ritmo da festa</li>
+                </ul>
         </div>
 
         <section>
-            <div class="split">
-                <div class="copy">
+            <div class="copy">
                     <h2 class="block-title">Como o show acontece</h2>
                     <p>
                         A mágica acontece a poucos centímetros dos olhos. O Bruno circula entre as mesas e os grupos, usa objetos do momento e chama as pessoas para participar. Ninguém fica só olhando.
@@ -208,55 +222,6 @@
                         O formato cabe em jantares, coquetéis, festas e recepções. O tempo acompanha o evento: pode ser uma passagem entre as mesas ou a noite inteira de interação.
                     </p>
                 </div>
-                <ul class="highlights">
-                    <li><i class="fa-solid fa-check"></i> Mágica de mesa em mesa, bem perto dos convidados</li>
-                    <li><i class="fa-solid fa-check"></i> Interação com grupos, sem precisar de palco</li>
-                    <li><i class="fa-solid fa-check"></i> Indicado para jantares, coquetéis e recepções</li>
-                    <li><i class="fa-solid fa-check"></i> Duração combinada com o ritmo da festa</li>
-                </ul>
-            </div>
-        </section>
-
-        <section>
-            <h2 class="block-title">Imagens</h2>
-            <p class="note">Fotos do Mágico Bruno e referências ilustrativas. As imagens da internet são provisórias, até você escolher as definitivas.</p>
-            <div class="gallery">
-                <figure>
-                    <img src="src/images/dish.png" alt="Mágico Bruno fazendo mágica de perto">
-                    <figcaption>Mágico Bruno de mesa em mesa</figcaption>
-                </figure>
-                <figure>
-                    <img src="src/images/chef.png" alt="Mágico Bruno">
-                    <figcaption>Mágico Bruno</figcaption>
-                </figure>
-                <figure>
-                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=70" alt="Referência de evento corporativo em auditório">
-                    <figcaption>Referência ilustrativa · convenção</figcaption>
-                </figure>
-                <figure>
-                    <img src="https://images.pexels.com/photos/20797888/pexels-photo-20797888.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Referência de número de cartas em palco">
-                    <figcaption>Referência ilustrativa · cartas</figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <section>
-            <h2 class="block-title">Vídeos</h2>
-            <p class="note">Vídeos de exemplo, livres para uso, só para mostrar o tipo de clima. Troque pelos registros do Bruno quando quiser.</p>
-            <div class="videos">
-                <figure>
-                    <video controls playsinline preload="metadata" poster="src/images/dish.png">
-                        <source src="https://videos.pexels.com/video-files/6254913/6254913-sd_640_360_25fps.mp4" type="video/mp4">
-                    </video>
-                    <figcaption>Vídeo ilustrativo · mágica de cartas</figcaption>
-                </figure>
-                <figure>
-                    <video controls playsinline preload="metadata" poster="src/images/hero.png">
-                        <source src="https://videos.pexels.com/video-files/6254918/6254918-sd_640_360_25fps.mp4" type="video/mp4">
-                    </video>
-                    <figcaption>Vídeo ilustrativo · número de impacto</figcaption>
-                </figure>
-            </div>
         </section>
     </main>
 
