@@ -22,7 +22,7 @@
         * { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
         body { background: var(--color-bg); color: var(--color-text); }
         header {
-            padding: 18px 8%;
+            padding: 10px 8%;
             position: sticky;
             top: 0;
             background: rgba(10, 10, 12, 0.92);
@@ -35,18 +35,13 @@
             gap: 16px;
         }
         .logo {
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            text-decoration: none;
             display: flex;
             align-items: center;
-            color: #fff;
-            text-shadow: 0 0 18px var(--color-gold-glow);
-            transition: text-shadow 0.35s ease;
+            text-decoration: none;
+            transition: transform 0.35s ease, filter 0.35s ease;
         }
-        .logo:hover { text-shadow: 0 0 12px #ffd000, 0 0 28px rgba(255, 208, 0, 0.95), 0 0 48px rgba(255, 208, 0, 0.55); }
+        .logo img { display: block; height: 54px; width: auto; }
+        .logo:hover { transform: scale(1.04); filter: drop-shadow(0 0 10px rgba(255, 208, 0, 0.42)); }
         .back { text-decoration: none; color: var(--color-gold); font-weight: 600; font-size: 0.92rem; }
         .back:hover { text-decoration: underline; }
         .page-hero {
@@ -137,7 +132,7 @@
 </head>
 <body>
     <header>
-        <a class="logo" href="index.html">Mágico Bruno</a>
+        <a class="logo" href="index.html" aria-label="Mágico Bruno"><img src="src/images/logo-magico-bruno.png?v=14" alt="Mágico Bruno"></a>
         <a class="back" href="index.html#menu">Voltar aos shows</a>
     </header>
 
