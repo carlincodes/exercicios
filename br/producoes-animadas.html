@@ -17,6 +17,7 @@
             --color-gold: #ffd000;
             --color-gold-hover: #e6b800;
             --color-gold-glow: rgba(255, 208, 0, 0.42);
+            --glow-strong: 0 0 12px #ffd000, 0 0 28px rgba(255, 208, 0, 0.95), 0 0 48px rgba(255, 208, 0, 0.55);
             --color-ink: #16140a;
         }
         * { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
@@ -25,7 +26,7 @@
             padding: 10px 8%;
             position: sticky;
             top: 0;
-            background: rgba(10, 10, 12, 0.92);
+            background: rgba(10, 10, 12, 0.78);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 208, 0, 0.22);
             z-index: 10;
@@ -40,7 +41,7 @@
             text-decoration: none;
             transition: transform 0.35s ease, filter 0.35s ease;
         }
-        .logo img { display: block; height: 54px; width: auto; }
+        .logo img { display: block; height: 30px; width: auto; }
         .logo:hover { transform: scale(1.04); filter: drop-shadow(0 0 10px rgba(255, 208, 0, 0.42)); }
         .back { text-decoration: none; color: var(--color-gold); font-weight: 600; font-size: 0.92rem; }
         .back:hover { text-decoration: underline; }
@@ -58,8 +59,9 @@
             font-size: 0.78rem;
             font-weight: 700;
         }
-        h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.15; margin: 12px 0 18px; }
-        .lead { color: var(--color-text-sub); font-size: 1.08rem; line-height: 1.75; max-width: 760px; }
+        h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.15; margin: 12px 0 18px; transition: text-shadow 0.35s ease; }
+        h1:hover { text-shadow: var(--glow-strong); }
+        .lead { color: var(--color-text-sub); font-size: 1.08rem; line-height: 1.75; max-width: 800px; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
         .btn-default, .btn-outline {
             display: inline-flex;
@@ -77,7 +79,93 @@
         .btn-outline { background: transparent; color: var(--color-gold); }
         .btn-outline:hover { background: var(--color-gold); color: var(--color-ink); }
         section { padding: 28px 8% 64px; }
-        .split { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px; align-items: start; }
+        .split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.78fr); gap: 36px; align-items: start; }
+        .show-layout {
+            padding: 72px 8% 32px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.78fr);
+            gap: 28px 36px;
+            align-items: start;
+        }
+        .show-main { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+        .show-side { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+        .show-side .highlights { width: 100%; }
+        .show-video {
+            width: min(100%, 340px);
+            background: #000;
+            border: 1px solid rgba(255, 208, 0, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .show-video video {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 9 / 16;
+            object-fit: contain;
+            background: #000;
+        }
+        .show-video a {
+            display: block;
+            padding: 10px 14px 12px;
+            color: var(--color-gold);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            background: var(--color-card-bg);
+        }
+        .show-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .show-gallery img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 208, 0, 0.16);
+            background: #000;
+            cursor: pointer;
+        }
+        .photo-zoom {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            background: rgba(10, 10, 12, 0.94);
+        }
+        .photo-zoom.is-open { display: flex; }
+        .photo-zoom img {
+            width: min(92vw, 560px);
+            height: auto;
+            max-height: 86vh;
+            object-fit: contain;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 208, 0, 0.28);
+            background: #000;
+            box-shadow: 0 0 28px rgba(255, 208, 0, 0.18);
+        }
+        .photo-zoom-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 208, 0, 0.4);
+            border-radius: 12px;
+            background: #14140f;
+            color: var(--color-gold);
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .copy { max-width: 800px; }
         .copy p { color: var(--color-text-sub); line-height: 1.8; margin-bottom: 14px; }
         .copy strong { color: var(--color-gold); }
         .highlights {
@@ -102,7 +190,7 @@
             border-radius: 16px;
             overflow: hidden;
         }
-        figure img, video {
+        figure img, figure video {
             width: 100%;
             height: 220px;
             object-fit: cover;
@@ -121,23 +209,61 @@
             flex-wrap: wrap;
         }
         @media (max-width: 900px) {
-            .page-hero, .split { grid-template-columns: 1fr; }
+            .page-hero, .split, .show-layout { grid-template-columns: 1fr; }
+            .show-layout { display: flex; flex-direction: column; }
+            .show-main, .show-side { display: contents; }
+            .hero-copy { order: 1; }
+            .highlights { order: 2; }
+            .copy { order: 3; }
+            .show-gallery { order: 4; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .show-video { order: 5; width: min(100%, 340px); align-self: center; }
         }
         @media (max-width: 640px) {
-            header, .page-hero, section, footer { padding-left: 6%; padding-right: 6%; }
+            header, .page-hero, .show-layout, section, footer { padding-left: 6%; padding-right: 6%; }
             .split, .gallery, .videos { grid-template-columns: 1fr; }
             .hero-actions .btn-default, .hero-actions .btn-outline { width: 100%; }
+        }
+        .conjure { opacity: 0; }
+        .conjure.is-shown {
+            opacity: 1;
+            animation: conjure 1.15s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+        .show-gallery img.conjure.is-shown {
+            animation-name: bloom;
+            animation-duration: 0.9s;
+        }
+        .show-gallery img.conjure.is-shown:nth-child(2) { animation-delay: 80ms; }
+        .show-gallery img.conjure.is-shown:nth-child(3) { animation-delay: 160ms; }
+        .show-gallery img.conjure.is-shown:nth-child(4) { animation-delay: 240ms; }
+        .show-gallery img.conjure.is-shown:nth-child(5) { animation-delay: 320ms; }
+        .show-gallery img.conjure.is-shown:nth-child(6) { animation-delay: 400ms; }
+        @keyframes conjure {
+            0% { opacity: 0; transform: translateY(28px) scale(0.94); filter: blur(8px); }
+            100% { opacity: 1; transform: none; filter: none; }
+        }
+        @keyframes bloom {
+            0% { opacity: 0; transform: scale(0.84); }
+            100% { opacity: 1; transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .conjure, .conjure.is-shown {
+                opacity: 1;
+                animation: none;
+                transform: none;
+                filter: none;
+            }
         }
     </style>
 </head>
 <body>
     <header>
-        <a class="logo" href="index.html" aria-label="Mágico Bruno"><img src="src/images/logo-magico-bruno.png?v=14" alt="Mágico Bruno"></a>
+        <a class="logo" href="index.html" aria-label="Mágico Bruno"><img src="src/images/logo-magico-bruno.png?v=15" alt="Mágico Bruno"></a>
         <a class="back" href="index.html#menu">Voltar aos shows</a>
     </header>
 
     <main>
-        <div class="page-hero">
+        <div class="show-layout">
+            <div class="show-main">
             <div class="hero-copy">
 <p class="kicker">Espetáculos</p>
             <h1>Produções animadas</h1>
@@ -149,15 +275,6 @@
                 <a class="btn-outline" href="index.html#menu">Ver outros shows</a>
             </div>
             </div>
-            <ul class="highlights">
-                    <li><i class="fa-solid fa-check"></i> Personagens vivos para recepção e fotos</li>
-                    <li><i class="fa-solid fa-check"></i> Animadores de festa e recreação dirigida</li>
-                    <li><i class="fa-solid fa-check"></i> Brincadeiras ajustadas à idade das crianças</li>
-                    <li><i class="fa-solid fa-check"></i> Pode ser contratado junto com a Mágica Infantil</li>
-                </ul>
-        </div>
-
-        <section>
             <div class="copy">
                     <h2 class="block-title">A festa inteira em movimento</h2>
                     <p>
@@ -167,12 +284,94 @@
                         A produção pode caminhar junto com a <strong>Mágica Infantil</strong> no mesmo evento: a animação abre a tarde e o espetáculo do Bruno fecha com a participação das crianças. O tema, o figurino e a duração são combinados com a família.
                     </p>
                 </div>
-        </section>
+            <div class="show-gallery">
+                <img class="conjure" src="src/images/exemplo.png" alt="Foto de exemplo">
+                <img class="conjure" src="src/images/exemplo.png" alt="Foto de exemplo">
+                <img class="conjure" src="src/images/exemplo.png" alt="Foto de exemplo">
+                <img class="conjure" src="src/images/exemplo.png" alt="Foto de exemplo">
+                <img class="conjure" src="src/images/exemplo.png" alt="Foto de exemplo">
+                <img class="conjure" src="src/images/exemplo.png" alt="Foto de exemplo">
+            </div>
+            </div>
+            <div class="show-side">
+            <ul class="highlights">
+                    <li><i class="fa-solid fa-check"></i> Personagens vivos para recepção e fotos</li>
+                    <li><i class="fa-solid fa-check"></i> Animadores de festa e recreação dirigida</li>
+                    <li><i class="fa-solid fa-check"></i> Brincadeiras ajustadas à idade das crianças</li>
+                    <li><i class="fa-solid fa-check"></i> Pode ser contratado junto com a Mágica Infantil</li>
+                </ul>
+            <div class="show-video conjure">
+                <video controls playsinline preload="metadata" poster="src/images/exemplo-video.jpg">
+                    <source src="src/videos/exemplo.mp4" type="video/mp4">
+                </video>
+                <a href="https://www.instagram.com/reel/DfPVwOkM0t_/" target="_blank" rel="noopener">Ver no Instagram</a>
+            </div>
+            </div>
+        </div>
     </main>
 
     <footer>
         <span>&copy; Mágico Bruno</span>
         <a class="back" href="index.html">Página inicial</a>
     </footer>
+    <div class="photo-zoom" id="photo-zoom" hidden>
+        <button class="photo-zoom-close" type="button" aria-label="Fechar foto">&times;</button>
+        <img src="" alt="">
+    </div>
+    <script>
+        (function () {
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var nodes = document.querySelectorAll('.conjure');
+            if (reduce || !('IntersectionObserver' in window)) {
+                nodes.forEach(function (node) { node.classList.add('is-shown'); });
+                return;
+            }
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-shown');
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+            nodes.forEach(function (node) { observer.observe(node); });
+        })();
+        (function () {
+            var zoom = document.getElementById('photo-zoom');
+            var zoomImg = zoom.querySelector('img');
+            var closeBtn = zoom.querySelector('.photo-zoom-close');
+            function openZoom(img) {
+                zoomImg.src = img.currentSrc || img.src;
+                zoomImg.alt = img.alt;
+                zoom.hidden = false;
+                zoom.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+                closeBtn.focus();
+            }
+            function closeZoom() {
+                zoom.classList.remove('is-open');
+                zoom.hidden = true;
+                zoomImg.removeAttribute('src');
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.show-gallery img').forEach(function (img) {
+                img.tabIndex = 0;
+                img.setAttribute('role', 'button');
+                img.addEventListener('click', function () { openZoom(img); });
+                img.addEventListener('keydown', function (event) {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        openZoom(img);
+                    }
+                });
+            });
+            closeBtn.addEventListener('click', closeZoom);
+            zoom.addEventListener('click', function (event) {
+                if (event.target === zoom) closeZoom();
+            });
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && zoom.classList.contains('is-open')) closeZoom();
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -171,7 +171,7 @@
             padding: 10px 8%;
             position: sticky;
             top: 0;
-            background-color: rgba(10, 10, 12, 0.92);
+            background-color: rgba(10, 10, 12, 0.78);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(255, 208, 0, 0.22);
             z-index: 10;
@@ -195,7 +195,7 @@
 
         #nav_logo img {
             display: block;
-            height: 58px;
+            height: 32px;
             width: auto;
         }
 
@@ -243,6 +243,10 @@
         #trajetoria {
             min-height: calc(100vh - var(--header-h));
             min-height: calc(100dvh - var(--header-h));
+            scroll-margin-top: var(--header-h);
+        }
+
+        #galeria {
             scroll-margin-top: var(--header-h);
         }
 
@@ -340,6 +344,24 @@
             animation-duration: 1.15s;
         }
 
+        .galeria-video.conjure.is-shown {
+            animation-name: conjure;
+            animation-duration: 1.15s;
+        }
+
+        .galeria-foto.conjure.is-shown {
+            animation-name: bloom;
+            animation-duration: 0.9s;
+        }
+
+        .galeria-videos .galeria-video.conjure.is-shown:nth-child(2),
+        .galeria-fotos .galeria-foto.conjure.is-shown:nth-child(2) { animation-delay: 80ms; }
+        .galeria-videos .galeria-video.conjure.is-shown:nth-child(3),
+        .galeria-fotos .galeria-foto.conjure.is-shown:nth-child(3) { animation-delay: 160ms; }
+        .galeria-fotos .galeria-foto.conjure.is-shown:nth-child(4) { animation-delay: 240ms; }
+        .galeria-fotos .galeria-foto.conjure.is-shown:nth-child(5) { animation-delay: 320ms; }
+        .galeria-fotos .galeria-foto.conjure.is-shown:nth-child(6) { animation-delay: 400ms; }
+
         .parceiro.conjure.is-shown {
             animation-name: bloom;
             animation-duration: 0.9s;
@@ -366,6 +388,8 @@
         .parceiros-grid .parceiro.conjure.is-shown:nth-child(20) { animation-delay: 760ms; }
         .parceiros-grid .parceiro.conjure.is-shown:nth-child(21) { animation-delay: 800ms; }
         .parceiros-grid .parceiro.conjure.is-shown:nth-child(22) { animation-delay: 840ms; }
+        .parceiros-grid .parceiro.conjure.is-shown:nth-child(23) { animation-delay: 880ms; }
+        .parceiros-grid .parceiro.conjure.is-shown:nth-child(24) { animation-delay: 920ms; }
 
         #dishes .dish.conjure.is-shown:nth-child(2) { animation-delay: 140ms; }
         #dishes .dish.conjure.is-shown:nth-child(3) { animation-delay: 280ms; }
@@ -456,8 +480,7 @@
             }
 
             #cta .title span,
-            #sobre_content .section-subtitle,
-            .parceiro img {
+            #sobre_content .section-subtitle {
                 animation: none;
             }
         }
@@ -494,8 +517,8 @@
             object-fit: contain;
             filter: drop-shadow(0 0 28px rgba(255, 208, 0, 0.22));
             border-radius: 0;
-            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 3%, #000 7%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 3%, #000 7%, #000 62%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
         }
 
         .shape {
@@ -864,28 +887,113 @@
             display: block;
         }
 
-        .parceiro.is-shown img {
-            animation: parceiro-float 3.8s ease-in-out infinite;
-        }
-
-        .parceiro:nth-child(2n).is-shown img { animation-delay: -1.1s; animation-duration: 4.2s; }
-        .parceiro:nth-child(3n).is-shown img { animation-delay: -2.2s; animation-duration: 3.5s; }
-        .parceiro:nth-child(4n).is-shown img { animation-delay: -0.6s; }
-        .parceiro:nth-child(5n).is-shown img { animation-delay: -1.7s; animation-duration: 4.6s; }
-
         .parceiro:hover {
             transform: scale(1.16);
             border-color: var(--color-gold);
             box-shadow: 0 0 18px var(--color-gold-glow);
         }
 
-        .parceiro:hover img {
-            animation-play-state: paused;
+        #galeria {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
-        @keyframes parceiro-float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
+        .galeria-videos,
+        .galeria-fotos {
+            width: 100%;
+            max-width: 1120px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .galeria-videos {
+            margin-top: 26px;
+            justify-items: center;
+        }
+
+        .galeria-fotos {
+            margin-top: 28px;
+            gap: 14px;
+        }
+
+        .galeria-video {
+            width: min(100%, 340px);
+            background: #000;
+            border: 1px solid rgba(255, 208, 0, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .galeria-video video {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 9 / 16;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .galeria-video a {
+            display: block;
+            padding: 10px 14px 12px;
+            color: var(--color-gold);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            background: var(--color-card-bg);
+        }
+
+        .galeria-foto {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 208, 0, 0.16);
+            background: #000;
+            cursor: pointer;
+        }
+
+        .photo-zoom {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            background: rgba(10, 10, 12, 0.94);
+        }
+
+        .photo-zoom.is-open { display: flex; }
+
+        .photo-zoom img {
+            width: min(92vw, 560px);
+            height: auto;
+            max-height: 86vh;
+            object-fit: contain;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 208, 0, 0.28);
+            background: #000;
+            box-shadow: 0 0 28px rgba(255, 208, 0, 0.18);
+        }
+
+        .photo-zoom-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 208, 0, 0.4);
+            border-radius: 12px;
+            background: #14140f;
+            color: var(--color-gold);
+            font-size: 1.6rem;
+            line-height: 1;
+            cursor: pointer;
         }
 
         #trajetoria {
@@ -997,7 +1105,7 @@
             }
 
             #nav_logo img {
-                height: 46px;
+                height: 26px;
             }
 
             #mobile_btn {
@@ -1130,6 +1238,11 @@
                 max-width: 640px;
             }
 
+            .galeria-videos {
+                grid-template-columns: 1fr;
+                max-width: 340px;
+            }
+
             .parceiro {
                 width: 96px;
                 height: 56px;
@@ -1163,6 +1276,11 @@
                 width: min(100%, 400px);
             }
 
+            .galeria-fotos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-width: 520px;
+            }
+
             #footer_items {
                 flex-direction: column;
                 gap: 20px;
@@ -1179,7 +1297,7 @@
     <header>
         <nav id="navbar">
             <a href="#home" id="nav_logo" aria-label="Mágico Bruno">
-                <img src="src/images/logo-magico-bruno.png?v=14" alt="Mágico Bruno">
+                <img src="src/images/logo-magico-bruno.png?v=15" alt="Mágico Bruno">
             </a>
 
             <ul id="nav_list">
@@ -1191,6 +1309,9 @@
                 </li>
                 <li class="nav-item">
                     <a href="#depoimentos">Clientes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#galeria">Galeria</a>
                 </li>
                 <li class="nav-item">
                     <a href="#trajetoria">Trajetória</a>
@@ -1216,6 +1337,9 @@
                 </li>
                 <li class="nav-item">
                     <a href="#depoimentos">Clientes e parceiros</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#galeria">Galeria</a>
                 </li>
                 <li class="nav-item">
                     <a href="#trajetoria">Trajetória</a>
@@ -1452,29 +1576,67 @@
             <div class="parceiros">
                 <h2 class="section-title">Parceiros</h2>
                 <div class="parceiros-grid">
-                    <div class="parceiro conjure"><img src="src/images/parceiros/brascon.png" alt="Brascon Construtora"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/sanco.png" alt="Sanco Engenharia"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/prefeitura-joao-pessoa.png" alt="Prefeitura de João Pessoa"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/equilibrio.png" alt="Equilíbrio"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/gbm.png" alt="GBM Engenharia"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/colegio-master-bessa.png" alt="Colégio Master Bessa"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/colegio-intensivo.png" alt="Colégio Intensivo"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/colegio-motiva.png" alt="Colégio Motiva"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/supermercado-manaira.png" alt="Supermercado Manaíra"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/colegio-evo.png" alt="Colégio Evo"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/banco-do-nordeste.png" alt="Banco do Nordeste"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/faculdade-tres-marias.png" alt="Faculdade 3 Marias"></div>
                     <div class="parceiro conjure"><img src="src/images/parceiros/uniesp.png" alt="Uniesp"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/epasa.png" alt="Epasa"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/colegio-evolucao.png" alt="Colégio Evolução"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/tambia-shopping.png" alt="Tambiá Shopping"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/correios.png" alt="Correios"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/banco-do-nordeste.png" alt="Banco do Nordeste"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/manaira-shopping.png" alt="Manaíra Shopping"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/tambia-shopping.png?v=2" alt="Tambiá Shopping"></div>
                     <div class="parceiro conjure"><img src="src/images/parceiros/shopping-sul-jp.png" alt="Shopping Sul JP"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/ecos.png" alt="Ecos"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/indaia.png" alt="Indaiá"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/sanco.png" alt="Sanco Engenharia"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/dataprev.png" alt="Dataprev"></div>
                     <div class="parceiro conjure"><img src="src/images/parceiros/ferreira-costa.png" alt="Ferreira Costa"></div>
                     <div class="parceiro conjure"><img src="src/images/parceiros/energisa.png" alt="Energisa"></div>
-                    <div class="parceiro conjure"><img src="src/images/parceiros/dataprev.png" alt="Dataprev"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/prefeitura-joao-pessoa.png" alt="Prefeitura de João Pessoa"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/equilibrio.png" alt="Equilíbrio"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/epasa.png" alt="Epasa"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/indaia.png" alt="Indaiá"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/brascon.png" alt="Brascon Construtora"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/correios.png" alt="Correios"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/supermercado-manaira.png" alt="Supermercado Manaíra"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/ecos.png" alt="Ecos"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/colegio-evolucao.png" alt="Colégio Evolução"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/colegio-seculo.png" alt="Colégio Século"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/colegio-evo.png" alt="Colégio Evo"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/colegio-motiva.png" alt="Colégio Motiva"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/colegio-intensivo.png" alt="Colégio Intensivo"></div>
+                    <div class="parceiro conjure"><img src="src/images/parceiros/colegio-master-bessa.png" alt="Colégio Master Bessa"></div>
                 </div>
+            </div>
+        </section>
+
+        <section id="galeria">
+            <div class="section-heading">
+                <h2 class="section-title">Galeria</h2>
+            </div>
+
+            <div class="galeria-videos">
+                <div class="galeria-video conjure">
+                    <video controls playsinline preload="metadata" poster="src/images/exemplo-video.jpg">
+                        <source src="src/videos/exemplo.mp4" type="video/mp4">
+                    </video>
+                    <a href="https://www.instagram.com/reel/DfPVwOkM0t_/" target="_blank" rel="noopener">Ver no Instagram</a>
+                </div>
+                <div class="galeria-video conjure">
+                    <video controls playsinline preload="metadata" poster="src/images/exemplo-video.jpg">
+                        <source src="src/videos/exemplo.mp4" type="video/mp4">
+                    </video>
+                    <a href="https://www.instagram.com/reel/DfPVwOkM0t_/" target="_blank" rel="noopener">Ver no Instagram</a>
+                </div>
+                <div class="galeria-video conjure">
+                    <video controls playsinline preload="metadata" poster="src/images/exemplo-video.jpg">
+                        <source src="src/videos/exemplo.mp4" type="video/mp4">
+                    </video>
+                    <a href="https://www.instagram.com/reel/DfPVwOkM0t_/" target="_blank" rel="noopener">Ver no Instagram</a>
+                </div>
+            </div>
+
+            <div class="galeria-fotos">
+                <img src="src/images/exemplo.png" class="galeria-foto conjure" alt="Foto de exemplo">
+                <img src="src/images/exemplo.png" class="galeria-foto conjure" alt="Foto de exemplo">
+                <img src="src/images/exemplo.png" class="galeria-foto conjure" alt="Foto de exemplo">
+                <img src="src/images/exemplo.png" class="galeria-foto conjure" alt="Foto de exemplo">
+                <img src="src/images/exemplo.png" class="galeria-foto conjure" alt="Foto de exemplo">
+                <img src="src/images/exemplo.png" class="galeria-foto conjure" alt="Foto de exemplo">
             </div>
         </section>
 
@@ -1515,6 +1677,11 @@
         </div>
     </footer>
 
+    <div class="photo-zoom" id="photo-zoom" hidden>
+        <button class="photo-zoom-close" type="button" aria-label="Fechar foto">&times;</button>
+        <img src="" alt="">
+    </div>
+
     <script>
         $(document).ready(function() {
             $('#mobile_btn').on('click', function () {
@@ -1527,7 +1694,7 @@
                 $('#mobile_btn').find('i').removeClass('fa-xmark').addClass('fa-bars');
             });
 
-            const targetSections = $('#sobre, #menu, #depoimentos, #trajetoria');
+            const targetSections = $('#sobre, #menu, #depoimentos, #galeria, #trajetoria');
             const navItems = $('.nav-item');
 
             $(window).on('scroll', function () {
@@ -1554,7 +1721,7 @@
 
                 navItems.removeClass('active');
                 if (activeSectionIndex !== -1) {
-                    const href = ['#sobre', '#menu', '#depoimentos', '#trajetoria'][activeSectionIndex];
+                    const href = ['#sobre', '#menu', '#depoimentos', '#galeria', '#trajetoria'][activeSectionIndex];
                     navItems.filter(function () {
                         return $(this).children('a').attr('href') === href;
                     }).addClass('active');
@@ -1576,6 +1743,44 @@
                     });
                 }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
                 nodes.forEach(function (node) { observer.observe(node); });
+            })();
+
+            (function () {
+                var zoom = document.getElementById('photo-zoom');
+                var zoomImg = zoom.querySelector('img');
+                var closeBtn = zoom.querySelector('.photo-zoom-close');
+                function openZoom(img) {
+                    zoomImg.src = img.currentSrc || img.src;
+                    zoomImg.alt = img.alt;
+                    zoom.hidden = false;
+                    zoom.classList.add('is-open');
+                    document.body.style.overflow = 'hidden';
+                    closeBtn.focus();
+                }
+                function closeZoom() {
+                    zoom.classList.remove('is-open');
+                    zoom.hidden = true;
+                    zoomImg.removeAttribute('src');
+                    document.body.style.overflow = '';
+                }
+                document.querySelectorAll('.galeria-foto').forEach(function (img) {
+                    img.tabIndex = 0;
+                    img.setAttribute('role', 'button');
+                    img.addEventListener('click', function () { openZoom(img); });
+                    img.addEventListener('keydown', function (event) {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            openZoom(img);
+                        }
+                    });
+                });
+                closeBtn.addEventListener('click', closeZoom);
+                zoom.addEventListener('click', function (event) {
+                    if (event.target === zoom) closeZoom();
+                });
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && zoom.classList.contains('is-open')) closeZoom();
+                });
             })();
 
             (function () {
